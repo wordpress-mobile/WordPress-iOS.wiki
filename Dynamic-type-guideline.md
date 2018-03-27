@@ -90,18 +90,18 @@ Providing a maximum font size can be useful when handling some corner cases, in 
 
 It's important to layout all views and subviews correctly for this mechanism to work and to avoid visual issues.
 
-1. Avoid constraining the height of a `UILabel`, `UIButton`, or any view that has a `UILabel` or a `UIButton` as a child view at all cost.
-2. In cases where a minimum height is necessary, use a constraint relation`greaterThanOrEqualTo`.
-3. In most cases for `UIButton` instances, setting `.contentEdgeInsets` top and bottom will be enough to get a minimum height.
-4. Using `UIStackView` makes it easier to create layouts that grow automatically with dynamic type.
-5. If you need insets in `UIStackView`, you can try the following instead of setting height constraints:
+* Avoid constraining the height of a `UILabel`, `UIButton`, or any view that has a `UILabel` or a `UIButton` as a child view at all cost.
+* In cases where a minimum height is necessary, use a constraint relation`greaterThanOrEqualTo`.
+* In most cases for `UIButton` instances, setting `.contentEdgeInsets` top and bottom will be enough to get a minimum height.
+* Using `UIStackView` makes it easier to create layouts that grow automatically with dynamic type.
+* If you need insets in `UIStackView`, you can try the following instead of setting height constraints:
 ```swift
 stackView.layoutMargins = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
 stackView.isLayoutMarginsRelativeArrangement = true
 //This can also be made in InterfaceBuilder
 ```
-6. When laying down subviews vertically, always constrain top and bottom of all views as a cascade. Only constrain height when absolutely necessary (usually just for `UIImageView`), so they can grow freely.
-7. Basically, `UIStackView` is your friend. Use it as much as you can.
+* When laying down subviews vertically, always constrain top and bottom of all views as a cascade. Only constrain height when absolutely necessary (usually just for `UIImageView`), so they can grow freely.
+* Basically, `UIStackView` is your friend. Use it as much as you can.
 
 ### Table Views
 
