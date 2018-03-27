@@ -112,7 +112,7 @@ Table views are special since they are made to work nicely with dynamic type. Bu
 3. Set `adjustsFontForContentSizeCategory = true` in labels and buttons.
 4. Everything should be working already!
 
-**The static TableView case**
+#### The static TableView case
 
 There is an ugly bug in UIKit that makes labels disappear in static TableViews when the user changes the content size category (you can see this bug in many Apple apps). To prevent this from happening, try one of the following:
 
