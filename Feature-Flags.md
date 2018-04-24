@@ -6,7 +6,7 @@ We currently do this through [`BuildConfiguration`](https://github.com/wordpress
 
 `BuildConfiguration` is an enum which reflects the type of build that is currently running:
 
-```
+```swift
 case localDeveloper // debug
 
 /// Continuous integration builds for Automattic employees to test branches & PRs
@@ -23,7 +23,7 @@ case appStore // release
 
 The `FeatureFlag` enum contains a case for any in-progress features that are currently feature flagged. It contains a single computed `var`: `enabled`. This determines whether the feature should currently be enabled. This is typically determined based on the current `BuildConfiguration`. Here are a couple of examples:
 
-```
+```swift
 enum FeatureFlag: Int {
     case exampleFeature
     case newMediaPicker
@@ -53,7 +53,7 @@ Here, we have three features which will be active in the following circumstances
 
 The final step is to check the current status of a feature flag to selectively enable the feature within the app. For example, this might be displaying a button in the UI if a feature is enabled, or perhaps switching to a different code path in a service:
 
-```
+```swift
 if FeatureFlag.replaceAllImagesWithRaccoons.enabled {
     avatarImageView.image = UIImage.randomRaccoonImage()
 } else {
