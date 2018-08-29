@@ -45,5 +45,18 @@ Post by {author}, from {blog}, {time}.
 ```
 This pulls together the most important information from different UILabels into a single well-structured description.
 
+### Complex views with an incorrect order of information
+When column-based data is not read in the correct order, use the `.accessibilityElements` array property on a parent view to list subviews in the correct order. For example:
+```
+view.accessibilityElements = [vistorsTitleLabel, 
+			      visitorsDataLabel, 
+			      ordersTitleLabel, 
+			      ordersDataLabel, 
+			      revenueTitleLabel, 
+			      revenueDataLabel,
+			      lastUpdatedLabel]
+``` 
+In addition to labels, this also works for buttons, images, and views.
+
 ### Controls with not enough information
 Sometimes buttons, labels, or other views are just showing an image, a number or a symbol. With this information only, UIKit can't provide a good label to be read by VoiceOver. In this cases it is our job to let UIKit know what is the meaning of that image/number/symbol, so it can be communicated to the VoiceOver user appropriately.
