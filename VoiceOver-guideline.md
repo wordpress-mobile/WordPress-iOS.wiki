@@ -45,16 +45,22 @@ Post by {author}, from {blog}, {time}.
 ```
 This pulls together the most important information from different UILabels into a single well-structured description.
 
-### Complex views with an incorrect order of information
-When column-based data is not read in the correct order, use the `.accessibilityElements` array property on a parent view to list subviews in the correct order. For example:
+### Setting the spoken order in a complex view
+Some column-based data is contained inside of stack views. VoiceOver may not speak the data in the desired order. For example, this tableview cell has nested stack views. The vertical stack view is the parent and multiple horizontal stack views are children. Two labels are contained inside of each horizontal stack view, one with the title for the data (Subtotal) and one for the data value ($999.99).
+![](https://cldup.com/i7fWQNrgHk.png)
+
+The reading order is expected to be spoken as, "Subtotal: nine hundred ninety-nine dollars and ninety nine cents". In this case, VoiceOver defaults to reading the first item in each horizontal stack view, followed by the second. The default order speaks a list of titles: "Subtotal - Discount - Shipping - Taxes" and so on, followed by the values: "$999.99, -$601.00, $0.01, $333.33", making the information difficult to comprehend.
+
+Use `.accessibilityElements` on the parent view to list the desired reading order of the subviews.
 ```
-view.accessibilityElements = [vistorsTitleLabel, 
-			      visitorsDataLabel, 
-			      ordersTitleLabel, 
-			      ordersDataLabel, 
-			      revenueTitleLabel, 
-			      revenueDataLabel,
-			      lastUpdatedLabel]
+contentView.accessibilityElements = [subtotalTitleLabel, 
+			             subtotalValueLabel, 
+			             discountTitleLabel, 
+			             discountValueLabel,
+			             shippingTitleLabel,
+			             shippingValueLabel,
+			             taxesTitleLabel,
+			             taxesValueLabel]
 ``` 
 In addition to labels, this also works for buttons, images, and views.
 
