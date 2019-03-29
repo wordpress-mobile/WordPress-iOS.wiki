@@ -10,3 +10,4 @@ You can set up an easy short-cut to access VoiceOver from anywhere. Go to:
 - If you need to scroll a table, you need to select any element inside that table and scroll with three fingers.
 - If you want to close/go back from whenever you are in an app, you can draw a Z shape with two fingers. This is specially helpful for modals with not easy way to be closed.
 - For the iPhone X family, the swipe from bottom of the screen gesture is different. When you start tragging, you will hear a little sound, then you need to continue dragging until you hear another sound. The speed is not important, it can be slow.
+- You can stop VoiceOver any time by triple clicking the side/home button again and unchecking VoiceOver.
